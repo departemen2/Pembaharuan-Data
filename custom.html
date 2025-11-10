@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Pendaftaran PPI Taiwan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            color: #555;
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .required {
+            color: #e74c3c;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        select {
+            cursor: pointer;
+            background-color: white;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            margin-top: 8px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .radio-option input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .radio-option label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: normal;
+        }
+
+        .conditional-section {
+            display: none;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid #667eea;
+        }
+
+        .conditional-section.active {
+            display: block;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 15px;
+            margin: 25px 0;
+            border-radius: 4px;
+            font-size: 14px;
+            color: #1565c0;
+        }
+
+        .info-box strong {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .success-message {
+            display: none;
+            background: #4caf50;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .section-title {
+            color: #667eea;
+            font-size: 18px;
+            font-weight: 600;
+            margin: 25px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Form Pendaftaran PPI Taiwan</h1>
+        <p class="subtitle">Silakan lengkapi data organisasi Anda</p>
+
+        <form id="customForm">
+            <!-- Data Organisasi -->
+            <div class="section-title">Data Organisasi</div>
+            
+            <div class="form-group">
+                <label for="namaOrganisasi">Nama Lengkap Organisasi <span class="required">*</span></label>
+                <input type="text" id="namaOrganisasi" required placeholder="Contoh: Perhimpunan Pelajar Indonesia">
+            </div>
+
+            <div class="form-group">
+                <label for="singkatanOrganisasi">Nama Sebutan/Singkatan Organisasi <span class="required">*</span></label>
+                <input type="text" id="singkatanOrganisasi" required placeholder="Contoh: PPI">
+            </div>
+
+            <div class="form-group">
+                <label for="lingkupPPI">Lingkup PPI <span class="required">*</span></label>
+                <select id="lingkupPPI" required>
+                    <option value="">-- Pilih Lingkup --</option>
+                    <option value="PPI Kampus">PPI Kampus</option>
+                    <option value="PPI Daerah">PPI Daerah</option>
+                </select>
+            </div>
+
+            <!-- Conditional: PPI Kampus -->
+            <div id="ppiKampusSection" class="conditional-section">
+                <div class="section-title">Data PPI Kampus</div>
+                
+                <div class="form-group">
+                    <label for="namaKampus">Nama Kampus <span class="required">*</span></label>
+                    <input type="text" id="namaKampus" placeholder="Contoh: National Taiwan University">
+                </div>
+
+                <div class="form-group">
+                    <label for="lokasiKampus">Lokasi Kampus <span class="required">*</span></label>
+                    <input type="text" id="lokasiKampus" placeholder="Contoh: Taipei">
+                </div>
+            </div>
+
+            <!-- Conditional: PPI Daerah -->
+            <div id="ppiDaerahSection" class="conditional-section">
+                <div class="section-title">Data PPI Daerah</div>
+                
+                <div class="form-group">
+                    <label for="lokasiDaerah">Lokasi Kota/Daerah Kampus <span class="required">*</span></label>
+                    <input type="text" id="lokasiDaerah" placeholder="Contoh: Taichung">
+                </div>
+            </div>
+
+            <!-- Data PIC -->
+            <div class="section-title">Data Penanggung Jawab (PIC)</div>
+
+            <div class="form-group">
+                <label for="namaPIC">Nama PIC Organisasi <span class="required">*</span></label>
+                <input type="text" id="namaPIC" required placeholder="Nama lengkap PIC">
+            </div>
+
+            <div class="form-group">
+                <label for="emailOrganisasi">Email Organisasi <span class="required">*</span></label>
+                <input type="email" id="emailOrganisasi" required placeholder="organisasi@email.com">
+            </div>
+
+            <div class="form-group">
+                <label for="emailPIC">Email PIC <span class="required">*</span></label>
+                <input type="email" id="emailPIC" required placeholder="pic@email.com">
+            </div>
+
+            <div class="form-group">
+                <label for="idLine">ID Line PIC <span class="required">*</span></label>
+                <input type="text" id="idLine" required placeholder="Contoh: @username">
+            </div>
+
+            <div class="form-group">
+                <label for="noTelepon">No. Telepon PIC <span class="required">*</span></label>
+                <input type="tel" id="noTelepon" required placeholder="Contoh: +886912345678">
+            </div>
+
+            <div class="form-group">
+                <label for="igOrganisasi">Instagram Organisasi <span class="required">*</span></label>
+                <input type="text" id="igOrganisasi" required placeholder="Contoh: @ppi_taiwan">
+            </div>
+
+            <!-- Data Kepengurusan -->
+            <div class="section-title">Data Kepengurusan</div>
+
+            <div class="form-group">
+                <label for="periodeKepengurusan">Periode Kepengurusan <span class="required">*</span></label>
+                <select id="periodeKepengurusan" required>
+                    <option value="">-- Pilih Periode --</option>
+                    <option value="2024/2025">2024/2025</option>
+                    <option value="2025/2026">2025/2026</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="jumlahPengurus">Jumlah Pengurus <span class="required">*</span></label>
+                <input type="number" id="jumlahPengurus" required min="1" placeholder="Masukkan jumlah">
+            </div>
+
+            <div class="form-group">
+                <label for="jumlahAnggota">Jumlah Anggota <span class="required">*</span></label>
+                <input type="number" id="jumlahAnggota" required min="1" placeholder="Masukkan jumlah">
+            </div>
+
+            <div class="form-group">
+                <label>Apakah sudah masuk grup Line Ketua? <span class="required">*</span></label>
+                <div class="radio-group">
+                    <div class="radio-option">
+                        <input type="radio" id="sudahMasuk" name="grupLine" value="Sudah" required>
+                        <label for="sudahMasuk">Sudah</label>
+                    </div>
+                    <div class="radio-option">
+                        <input type="radio" id="belumMasuk" name="grupLine" value="Belum">
+                        <label for="belumMasuk">Belum</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>📱 Belum masuk Group Line?</strong>
+                Silakan menghubungi:<br><br>
+                <strong>Ketua PPI Taiwan - Ignatius Reyner Giovanni (CYCU)</strong><br>
+                Line: @ign.reyner<br><br>
+                <strong>Wakil Ketua 1 - Yakubos Samoria (NCU)</strong><br>
+                Line: yakubossamoria
+            </div>
+
+            <button type="submit">Kirim Pendaftaran</button>
+        </form>
+
+        <div class="success-message" id="successMessage">
+            ✅ Data berhasil dikirim! Terima kasih atas pendaftaran Anda.
+        </div>
+    </div>
+
+    <script>
+        // ===== ENTRY IDs DARI GOOGLE FORM =====
+        const FORM_ID = '1FAIpQLSe_Jw7Go4c99LToTwauQ5iEbOc1ZWO-O3ZXytiUIn3z7FFI3A';
+        
+        // Entry IDs untuk PPI Kampus
+        const ENTRY_IDS_KAMPUS = {
+            namaOrganisasi: 'entry.1304752441',
+            singkatanOrganisasi: 'entry.2052756551',
+            lingkupPPI: 'entry.1926233815',
+            namaKampus: 'entry.17237253',
+            lokasiKampus: 'entry.363506181',
+            namaPIC: 'entry.1268625702',
+            emailOrganisasi: 'entry.1874994435',
+            emailPIC: 'entry.303619728',
+            idLine: 'entry.1482105949',
+            noTelepon: 'entry.1348583318',
+            igOrganisasi: 'entry.338711149',
+            periodeKepengurusan: 'entry.1420107527',
+            jumlahPengurus: 'entry.1720486736',
+            jumlahAnggota: 'entry.1182429513',
+            grupLine: 'entry.1510370103'
+        };
+        
+        // Entry IDs untuk PPI Daerah
+        const ENTRY_IDS_DAERAH = {
+            namaOrganisasi: 'entry.1304752441',
+            singkatanOrganisasi: 'entry.2052756551',
+            lingkupPPI: 'entry.1926233815',
+            lokasiDaerah: 'entry.292651684',
+            namaPIC: 'entry.1491575749',
+            emailOrganisasi: 'entry.258651793',
+            emailPIC: 'entry.235586577',
+            idLine: 'entry.414756324',
+            noTelepon: 'entry.165945234',
+            igOrganisasi: 'entry.1435138024',
+            periodeKepengurusan: 'entry.333653541',
+            jumlahPengurus: 'entry.885263662',
+            jumlahAnggota: 'entry.1512020290',
+            grupLine: 'entry.1049105467'
+        };
+        // ========================================
+
+        const form = document.getElementById('customForm');
+        const lingkupPPI = document.getElementById('lingkupPPI');
+        const ppiKampusSection = document.getElementById('ppiKampusSection');
+        const ppiDaerahSection = document.getElementById('ppiDaerahSection');
+        const successMessage = document.getElementById('successMessage');
+
+        // Toggle conditional sections based on Lingkup PPI
+        lingkupPPI.addEventListener('change', function() {
+            const value = this.value;
+            
+            if (value === 'PPI Kampus') {
+                ppiKampusSection.classList.add('active');
+                ppiDaerahSection.classList.remove('active');
+                document.getElementById('namaKampus').required = true;
+                document.getElementById('lokasiKampus').required = true;
+                document.getElementById('lokasiDaerah').required = false;
+            } else if (value === 'PPI Daerah') {
+                ppiDaerahSection.classList.add('active');
+                ppiKampusSection.classList.remove('active');
+                document.getElementById('lokasiDaerah').required = true;
+                document.getElementById('namaKampus').required = false;
+                document.getElementById('lokasiKampus').required = false;
+            } else {
+                ppiKampusSection.classList.remove('active');
+                ppiDaerahSection.classList.remove('active');
+            }
+        });
+
+        // Form submission
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const formData = new FormData();
+            const lingkupValue = document.getElementById('lingkupPPI').value;
+            
+            // Pilih entry IDs berdasarkan lingkup yang dipilih
+            const ENTRY_IDS = lingkupValue === 'PPI Kampus' ? ENTRY_IDS_KAMPUS : ENTRY_IDS_DAERAH;
+            
+            // Add data yang sama untuk kedua jenis
+            formData.append(ENTRY_IDS.namaOrganisasi, document.getElementById('namaOrganisasi').value);
+            formData.append(ENTRY_IDS.singkatanOrganisasi, document.getElementById('singkatanOrganisasi').value);
+            formData.append(ENTRY_IDS.lingkupPPI, lingkupValue);
+            
+            // Conditional fields berdasarkan lingkup
+            if (lingkupValue === 'PPI Kampus') {
+                formData.append(ENTRY_IDS.namaKampus, document.getElementById('namaKampus').value);
+                formData.append(ENTRY_IDS.lokasiKampus, document.getElementById('lokasiKampus').value);
+            } else if (lingkupValue === 'PPI Daerah') {
+                formData.append(ENTRY_IDS.lokasiDaerah, document.getElementById('lokasiDaerah').value);
+            }
+            
+            // Data PIC dan kepengurusan
+            formData.append(ENTRY_IDS.namaPIC, document.getElementById('namaPIC').value);
+            formData.append(ENTRY_IDS.emailOrganisasi, document.getElementById('emailOrganisasi').value);
+            formData.append(ENTRY_IDS.emailPIC, document.getElementById('emailPIC').value);
+            formData.append(ENTRY_IDS.idLine, document.getElementById('idLine').value);
+            formData.append(ENTRY_IDS.noTelepon, document.getElementById('noTelepon').value);
+            formData.append(ENTRY_IDS.igOrganisasi, document.getElementById('igOrganisasi').value);
+            formData.append(ENTRY_IDS.periodeKepengurusan, document.getElementById('periodeKepengurusan').value);
+            formData.append(ENTRY_IDS.jumlahPengurus, document.getElementById('jumlahPengurus').value);
+            formData.append(ENTRY_IDS.jumlahAnggota, document.getElementById('jumlahAnggota').value);
+            formData.append(ENTRY_IDS.grupLine, document.querySelector('input[name="grupLine"]:checked').value);
+
+            const formUrl = `https://docs.google.com/forms/d/e/${FORM_ID}/formResponse`;
+
+            try {
+                await fetch(formUrl, {
+                    method: 'POST',
+                    body: formData,
+                    mode: 'no-cors'
+                });
+
+                successMessage.style.display = 'block';
+                form.reset();
+                ppiKampusSection.classList.remove('active');
+                ppiDaerahSection.classList.remove('active');
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 5000);
+
+            } catch (error) {
+                alert('Terjadi kesalahan. Silakan coba lagi.');
+            }
+        });
+    </script>
+</body>
+</html>
